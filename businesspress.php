@@ -288,11 +288,16 @@ class BusinessPress extends BusinessPress_Plugin {
       #wp-admin-bar-searchwp { display: none !important }
       .searchwp-settings-header-nav ul li a.searchwp-settings-nav-tab-support > span > span { display: none !important }
       #xyz-ihs-premium, .xyz_ihs_social_media, .xyz_ihs_sugession, .xyz_ihs_new_subscribe, .xyz_ihs_inmotion, .xyz_our_plugins_new, .xyz_poweredBy { display: none }
+      #wppb-support-chat-widget, #footer-thankyou, .cozmoslabs-support-link { display: none !important }
       <?php
-      // Hide Gravity Forms splash popup after upgrade.
       if ( ! $this->check_user_permission() ) : ?>
+        <?php // Hide Gravity Forms splash popup after upgrade. ?>
         .gform-admin .gform-dialog__mask.gform-dialog--anim-in-ready:has(#splash-page-modal) {
           display: none;
+        }
+        <?php // Hide Profile Builder notices. ?>
+        .wppb-notice, #toplevel_page_profile-builder .update-plugins {
+          display: none !important;
         }
       <?php endif; ?>
     </style>
