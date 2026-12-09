@@ -101,6 +101,17 @@ Guides:
 
 == Changelog ==
 
+= Unreleased =
+
+Security improvements:
+
+* WAF: Decode the request URL (also when double-encoded) before checking it
+* WAF: Ban requests for hidden files and repositories like /.git/config, /.svn/wc.db, /.aws/credentials or /.DS_Store, also in sub-folders
+* WAF: Ban requests for config files of other systems like /app/etc/local.xml, /config.yml or /configuration.php.bak
+* WAF: Ban requests for admin panels of other systems like /phpmyadmin/, /adminer, Joomla /administrator/components/, /cgi-bin/, /solr/ or /actuator/
+* WAF: Ban known exploits and webshells like /vendor/phpunit/, /_ignition/, /ALFA_DATA/, alfa-rex.php or wp_filemanager.php
+* WAF: Ban SQL injection and path traversal attempts, except in the search keyword
+
 = 1.6.1 - 2026-05-14 =
 
 Security improvements:
