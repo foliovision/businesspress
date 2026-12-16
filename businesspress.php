@@ -881,7 +881,7 @@ class BusinessPress extends BusinessPress_Plugin {
      * boolean true to the new "all" value to retain the same behavior on plugin update.
      */
     if ( 'login-email-address' === $key ) {
-      if ( is_bool( $this->aOptions[$key] ) && true === $this->aOptions[$key] ) {
+      if ( ! empty( $this->aOptions[$key] ) && is_bool( $this->aOptions[$key] ) && true === $this->aOptions[$key] ) {
         return 'all';
       }
     }
